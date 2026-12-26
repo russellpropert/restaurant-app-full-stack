@@ -1,0 +1,38 @@
+
+services:
+  frontend:
+    build: ./frontend
+    image: restaurant-app-frontend
+    container_name: restaurant-app-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+  strapi:
+    build: ./strapi-mongodb-backend/app
+    image: restaurant-app-strapi
+    container_name: restaurant-app-strapi
+    restart: unless-stopped
+    env_file: ./strapi-mongodb-backend/app/.env
+    environment:
+      DATABASE_HOST: mongo
+      DATABASE_USERNAME: ${DATABASE_USERNAME}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - strapi-uploads:/srv/app/public/uploads
+    ports:
+      - "1337:1337"
+  mongo:
+    image: mongo:4.4
+    container_name: restaurant-app-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DATABASE_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - strapi-data:/data/db
+      - strapi-configdb:/data/configdb
+
+volumes:
+  strapi-uploads:
+  strapi-data:
+  strapi-configdb:
