@@ -1,0 +1,10 @@
+**/.DS_Store
+.cache
+build
+exports
+**/node_modules
+public/uploads
+.env
+.gitignore
+.nvmrc
+docker-compose.yml
