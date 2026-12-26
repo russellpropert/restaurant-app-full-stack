@@ -1,0 +1,19 @@
+# Use this for development
+name: restaurant-app-mongo-dev
+services:
+  mongo:
+    image: mongo:4.4
+    container_name: restaurant-app-mongo-dev
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DATABASE_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${DATABASE_PASSWORD}
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - strapi-data-dev:/data/db
+      - strapi-configdb-dev:/data/configdb
+
+volumes:
+  strapi-data-dev:
+  strapi-configdb-dev:
