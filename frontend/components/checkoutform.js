@@ -66,7 +66,6 @@ export default function CheckoutForm( { handleSuccess }) {
     const token = await stripe.createToken(
       elements.getElement(CardElement)
     );
-    console.log('Stripe createToken: ', token);
 
     if (token.hasOwnProperty('error')) {
       setError(token.error.message);
@@ -80,7 +79,7 @@ export default function CheckoutForm( { handleSuccess }) {
     const API_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL || 'http://localhost:1337';
     // get session token from cookies
     const strapiToken = Cookies.get('strapiToken');
-    console.log('Strapi token: ', strapiToken);
+
     const response = await fetch(`${API_URL}/orders`, {
       method: 'POST',
       headers: strapiToken && { Authorization: `Bearer ${strapiToken}` },
@@ -93,22 +92,6 @@ export default function CheckoutForm( { handleSuccess }) {
         token: token.token.id
       })
     })
-
-    // output post data for testing
-    // console.log(
-    //   {
-    //     method: 'POST',
-    //     headers: strapiToken && { Authorization: `Bearer ${strapiToken}` },
-    //     body: {
-    //       amount: total,
-    //       dishes: cart,
-    //       address: address.current.value,
-    //       city: city.current.value,
-    //       state: state.current.value,
-    //       token: token.token.id
-    //     }
-    //   }
-    // );
 
     if (response.ok) {
       setProcessing(false);

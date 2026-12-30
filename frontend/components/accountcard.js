@@ -24,8 +24,6 @@ export default function AccountCard({ user }) {
   if (error) return <Error></Error>;
   if (data.user.length < 1) return <NoData data='users'></NoData>;
 
-  console.log(data);
-
   return (
     <div className="plain-card" style={{ width: "100%", maxWidth: "500px", textAlign: "center"}}>
       <h2 style={{ textAlign: "center" }}>Your Info</h2>

@@ -27,7 +27,6 @@ export default function OrdersCard({ user }) {
   if (data.orders.length < 1) return <NoData data='orders'></NoData>;
 
   const userOrderData = [...data.orders].reverse();
-  console.log(userOrderData);
 
   return (
     <>

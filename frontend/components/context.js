@@ -9,6 +9,7 @@ import {
 } from 'firebase/auth';
 import axios from 'axios';
 import Cookies from 'js-cookie';
+
 const AppContext = createContext();
 
 export function context() {
@@ -49,8 +50,6 @@ export function ContextProvider({ children }) {
         Cookies.set('strapiToken', result.data.jwt);
         const userData = JSON.stringify(result.data.user);
         Cookies.set('strapiUser', userData);
-        // console.log('Context Strapi JWT: ', result.data.jwt);
-        console.log('Context Strapi Data: ', result.data);
         setUser(result.data.user);
       })
       .catch(error => {
@@ -78,8 +77,6 @@ export function ContextProvider({ children }) {
         Cookies.set('strapiToken', result.data.jwt);
         const userData = JSON.stringify(result.data.user);
         Cookies.set('strapiUser', userData);
-        // console.log('Context Strapi JWT: ', result.data.jwt);
-        console.log('Context Result Data', result.data);
         setUser(result.data.user);
         Router.push('/');
       })
@@ -101,13 +98,11 @@ export function ContextProvider({ children }) {
     await axios
       .get(`${API_URL}/auth/google/callback?access_token=${accessToken}`)
       .then((result) => {
-        // console.log('Context Strapi JWT: ', result.data.jwt)
         // Set user cookies
         Cookies.set('strapiToken', result.data.jwt);
         const userData = JSON.stringify(result.data.user);
         Cookies.set('strapiUser', userData);
         setUser(result.data.user);
-        console.log('Context Strapi Data: ', result.data);
       })
       .catch(error => {
         console.warn(error);
@@ -127,10 +122,6 @@ export function ContextProvider({ children }) {
       .then(result => {
         errorResult = { error: false }
         const userCredential = GoogleAuthProvider.credentialFromResult(result);
-        // console.log('Context User Credential: ', userCredential);
-        // const token = credential.accessToken;
-        // console.log('Context Token: ', token);
-        console.log('Context Google Data: ', result);
         strapiGoogleAuth(userCredential.accessToken)
         Router.push('/');
       })
@@ -169,12 +160,10 @@ export function ContextProvider({ children }) {
     if (itemInCart !== undefined) {
       const index = newCart.indexOf(itemInCart);
       newCart[index].quantity ++;
-      console.log('Context newCart add: ', newCart);
     } else {
       let newItem = {...item};
       newItem.quantity = 1;
       newCart.push(newItem);
-      console.log('Context newCart add: ', newCart);
     }
     const cartData = JSON.stringify(newCart);
     Cookies.set(`${user.id}cart`, cartData)
@@ -191,11 +180,9 @@ export function ContextProvider({ children }) {
     if (itemInCart.quantity > 1) {
       const index = newCart.indexOf(itemInCart);
       newCart[index].quantity --;
-      console.log('Context newCart remove: ', newCart);
     } else {
       const index = newCart.indexOf(item);
       newCart.splice(index, 1);
-      console.log('Context newCart remove: ', newCart);
     }
     setCart([...newCart]);
 
@@ -213,7 +200,6 @@ export function ContextProvider({ children }) {
     let newCart = cart;
     const index = newCart.indexOf(item);
     newCart.splice(index, 1);
-    console.log('Context newCart delete: ', newCart)
     setCart([...newCart]);
 
     // update/remove cart cookie
@@ -254,7 +240,6 @@ export function ContextProvider({ children }) {
     const strapiUserData = Cookies.get('strapiUser');
     const strapiUserDataObject = jsonDataTrue(strapiUserData);
     if (strapiUserDataObject) {
-      console.log('Context Strapi User: ', strapiUserDataObject);
       setUser({...strapiUserDataObject});
     }
 
