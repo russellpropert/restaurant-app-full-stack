@@ -50,7 +50,7 @@ export default function CheckoutForm( { handleSuccess }) {
       },
     },
   };
-  
+
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -119,7 +119,7 @@ export default function CheckoutForm( { handleSuccess }) {
     }
   };
 
-    return (   
+    return (
     <>
       <Cart type="checkout" />
       <div className={`${styles.cartCard} w-100`} style={{ maxWidth: "500px"}}>
@@ -140,14 +140,14 @@ export default function CheckoutForm( { handleSuccess }) {
             <Form.Control type="text" ref={state} autoComplete="address-level1" required></Form.Control>
           </Form.Group>
           <p style={{ fontSize: "1rem", textAlign: "center", marginBottom: "10px" }}>
-            This project is in test mode. Do not use a real credit card. 
+            This project is in test mode. Do not use a real credit card.
             Enter this for the card number, expiration date, CVC, and zip code.
           </p>
           <p style={{ fontSize: "1.2rem", textAlign: "center", marginBottom: "10px" }}>
             4242 4242 4242 4242 01/74 000 00000
           </p>
           <div style={{
-            border: "1px solid black", 
+            border: "1px solid black",
             borderRadius: "5px",
             padding: "10px"
           }}>
@@ -155,10 +155,10 @@ export default function CheckoutForm( { handleSuccess }) {
               options={CARD_OPTIONS}
             />
           </div>
-          <Button 
+          <Button
             className="w-100"
             style={{ marginTop: "20px"}}
-            type="submit" 
+            type="submit"
             disabled={!stripe || !elements || processing}
           >
             Pay

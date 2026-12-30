@@ -1,8 +1,8 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import Router from 'next/router';
 import './firebase';
-import { 
-  getAuth, 
+import {
+  getAuth,
   signOut,
   signInWithPopup,
   GoogleAuthProvider

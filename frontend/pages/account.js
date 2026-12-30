@@ -18,7 +18,7 @@ export default function Account() {
       </main>
     );
   }
-  
+
   return (
     <main className='main'>
       <h1 className="title">Account</h1>

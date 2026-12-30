@@ -32,7 +32,7 @@ export default function Cart({ type }) {
                   <>
                     <div
                       className={styles.cartButton}
-                      style={{marginLeft: "16px"}} 
+                      style={{marginLeft: "16px"}}
                       onClick={() => addOneToCart(item)}
                     >+</div>
                     <div

@@ -9,10 +9,10 @@ export default function AppCards({ type, data, handleClick }) {
 
   const itemCards = data.map(item => (
     <Card key={item.id} className="text-center" style={{ maxWidth: '16rem', margin: '8px' }}>
-      <Card.Img 
-        style={{ height: "180px", objectFit: "cover" }} 
+      <Card.Img
+        style={{ height: "180px", objectFit: "cover" }}
         variant="top"
-        src={API_URL + item.image.url} 
+        src={API_URL + item.image.url}
       />
       <Card.Body>
         <Button style={{ marginBottom: "20px" }} onClick={() => handleClick(item)}>{item.name}</Button>

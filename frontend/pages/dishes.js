@@ -65,7 +65,7 @@ export default function Dishes() {
   } else {
     dishesData = dishesPlusRestaurant;
   }
-  
+
   // handle button click on card
   function handleClick(item) {
     addOneToCart(item);

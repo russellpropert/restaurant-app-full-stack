@@ -33,11 +33,11 @@ export default function CreateAccount() {
     }
 
     const result = await createAccount(
-      usernameRef.current.value, 
-      emailRef.current.value, 
+      usernameRef.current.value,
+      emailRef.current.value,
       passwordRef.current.value
     );
-    
+
     if (result.error) {
       setError(result.data);
     } else {
@@ -52,7 +52,7 @@ export default function CreateAccount() {
     setButtonDisable(true);
 
     const result = await googleSignIn();
-    
+
     if (result.error) {
       setError(result.data);
     } else {
@@ -67,12 +67,12 @@ export default function CreateAccount() {
         <Success
           message="Your account was successfully created."
           button="Go To Restaurants"
-        ></Success>   
+        ></Success>
       </Container>
     );
   } else {
     return (
-      <Container className="d-flex align-items-center justify-content-center" style={{ minHeight: "60vh" }}>      
+      <Container className="d-flex align-items-center justify-content-center" style={{ minHeight: "60vh" }}>
         {
           authenticationLoading || user ? (
             <Loading></Loading>

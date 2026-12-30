@@ -18,7 +18,7 @@ export default function CartPage() {
       </main>
     );
   }
-  
+
   return (
     <main className='main'>
       <h1 className="title">Cart</h1>

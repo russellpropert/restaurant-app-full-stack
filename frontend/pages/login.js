@@ -20,7 +20,7 @@ export default function Login() {
     setButtonDisable(true);
 
     const result = await login(emailRef.current.value, passwordRef.current.value);
-    
+
     if (result.error) {
       setError(result.data);
     } else {
@@ -34,7 +34,7 @@ export default function Login() {
     setButtonDisable(true);
 
     const result = await googleSignIn();
-    
+
     if (result.error) {
       setError(result.data);
     } else {

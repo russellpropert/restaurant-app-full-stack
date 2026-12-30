@@ -18,7 +18,7 @@ export default function Orders() {
       </main>
     );
   }
-  
+
   return (
     <main className='main'>
       <h1 className="title">Orders</h1>
